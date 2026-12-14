@@ -1,0 +1,46 @@
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Go Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/fms-workspace-api
+/main
+/bin/
+/build/
+/dist/
+
+# Air Hot Reload
+/tmp/
+
+# Test & Coverage
+*.test
+*.out
+coverage/
+
+# Logs
+*.log
+/logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+._*
+
+# Local Database
+/data/
+/postgres-data/
+
+# Temporary Files
+*.tmp
+*.bak

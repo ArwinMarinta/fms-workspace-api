@@ -17,6 +17,8 @@ import (
 	"fms-workspace-api/application/features/storage/weekly_storage"
 	"fms-workspace-api/application/features/storage/weekly_storage_item"
 	"fms-workspace-api/application/features/user"
+	"fms-workspace-api/application/features/feature_historical"
+	"fms-workspace-api/application/features/feature_historical_revision"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -104,6 +106,10 @@ func ConnectDatabase(config *Config) (*gorm.DB, error) {
 
 			&documents.Documentation{},
 			&quick_access.QuickAccessTool{},
+
+			//feature historical
+			&feature_historical.FeatureHistorical{},
+			&feature_historical_revision.FeatureHistoricalRevision{},
 		); err != nil {
 			_ = sqlDB.Close()
 

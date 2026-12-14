@@ -13,6 +13,7 @@ import (
 	"fms-workspace-api/application/features/storage/weekly_storage"
 	"fms-workspace-api/application/helpers"
 	"fms-workspace-api/application/middleware"
+	"fms-workspace-api/application/features/feature_historical"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -112,6 +113,7 @@ func SetupRouter(
 	weekly_storage.RegisterRoutes(protected, db)
 	quick_access.RegisterRoutes(protected, db)
 	documents.RegisterRoutes(protected, db)
+	feature_historical.RegisterRoutes(protected, db)
 
 	// ========================================
 	// Route Not Found

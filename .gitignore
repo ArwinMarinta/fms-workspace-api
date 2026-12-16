@@ -44,3 +44,19 @@ coverage/
 # Temporary Files
 *.tmp
 *.bak
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Go build
+bin/
+tmp/
+*.exe
+
+# Logs
+*.log
+
+# OS
+.DS_Store

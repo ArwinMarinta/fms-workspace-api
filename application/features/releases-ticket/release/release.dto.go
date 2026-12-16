@@ -7,6 +7,10 @@ import (
 	"fms-workspace-api/application/features/releases-ticket/release_repository"
 )
 
+// ==========================================
+// TICKET REQUEST
+// ==========================================
+
 type TicketRequest struct {
 	TicketCode string `json:"ticket_code" binding:"required,max=100"`
 
@@ -27,6 +31,10 @@ type TicketRequest struct {
 	Background string `json:"background"`
 }
 
+// ==========================================
+// CUSTODIAN REQUEST
+// ==========================================
+
 type CustodianRequestDTO struct {
 	PriorityID *int `json:"priority_id" binding:"omitempty,gt=0"`
 
@@ -34,6 +42,10 @@ type CustodianRequestDTO struct {
 
 	RequestViaID *int `json:"request_via_id" binding:"omitempty,gt=0"`
 }
+
+// ==========================================
+// DIGITECH REVIEW REQUEST
+// ==========================================
 
 type DigitechReviewRequest struct {
 	ID string `json:"id" binding:"omitempty,uuid"`
@@ -46,6 +58,10 @@ type DigitechReviewRequest struct {
 
 	Feedback string `json:"feedback"`
 }
+
+// ==========================================
+// RELEASE ITEM REQUEST
+// ==========================================
 
 type ReleaseItemRequest struct {
 	ReleaseDate string `json:"release_date" binding:"required,datetime=2006-01-02"`
@@ -65,6 +81,10 @@ type ReleaseItemRequest struct {
 	Remarks string `json:"remarks"`
 }
 
+// ==========================================
+// RELEASE REPOSITORY REQUEST
+// ==========================================
+
 type ReleaseRepositoryRequest struct {
 	RepositoryID int `json:"repository_id" binding:"required,gt=0"`
 
@@ -77,23 +97,39 @@ type ReleaseRepositoryRequest struct {
 	Remarks string `json:"remarks"`
 }
 
+// ==========================================
+// RELEASE REQUEST
+// ==========================================
+
 type ReleaseRequest struct {
 	Ticket TicketRequest `json:"ticket" binding:"required"`
 
 	CustodianRequest *CustodianRequestDTO `json:"custodian_request"`
 
-	DigitechReview *DigitechReviewRequest `json:"digitech_review"`
+	DigitechReviews []DigitechReviewRequest `json:"digitech_reviews" binding:"omitempty,max=100,dive"`
 
 	ReleaseItem ReleaseItemRequest `json:"release_item" binding:"required"`
 
 	Repositories []ReleaseRepositoryRequest `json:"repositories" binding:"required,min=1,max=50,dive"`
 }
 
+// ==========================================
+// CREATE RELEASE REQUEST
+// ==========================================
+
 type CreateReleaseRequest struct {
 	Items []ReleaseRequest `json:"items" binding:"required,min=1,max=100,dive"`
 }
 
+// ==========================================
+// UPDATE RELEASE REQUEST
+// ==========================================
+
 type UpdateReleaseRequest = ReleaseRequest
+
+// ==========================================
+// RELEASE QUERY
+// ==========================================
 
 type ReleaseQuery struct {
 	Search string `form:"search"`
@@ -115,6 +151,10 @@ type ReleaseQuery struct {
 	Limit int `form:"limit" binding:"omitempty,min=1,max=100"`
 }
 
+// ==========================================
+// RELEASE DETAIL RESPONSE
+// ==========================================
+
 type ReleaseDetailResponse struct {
 	release_item.ReleaseItem
 
@@ -125,11 +165,15 @@ type ReleaseDetailResponse struct {
 	Repositories []release_repository.ReleaseRepository `json:"repositories"`
 }
 
-type ReleaseListItemResponse struct {
-	release_item.ReleaseItem
+// ==========================================
+// RELEASE LIST ITEM RESPONSE
+// ==========================================
 
-	Repositories []release_repository.ReleaseRepository `json:"repositories"`
-}
+type ReleaseListItemResponse = ReleaseDetailResponse
+
+// ==========================================
+// PAGINATION
+// ==========================================
 
 type Pagination struct {
 	Page int `json:"page"`
@@ -140,6 +184,10 @@ type Pagination struct {
 
 	TotalPages int64 `json:"total_pages"`
 }
+
+// ==========================================
+// RELEASE LIST RESPONSE
+// ==========================================
 
 type ReleaseListResponse struct {
 	Items []ReleaseListItemResponse `json:"items"`
